@@ -47,6 +47,7 @@ Claude has been briefed to walk you through every command, verify each step work
 
 ## Documentation
 
+- [`docs/getting-started.md`](docs/getting-started.md) — **Start here.** Step-by-step instructions for novices.
 - [`docs/setup-briefing-for-claude.md`](docs/setup-briefing-for-claude.md) — Full setup briefing (for Claude to read)
 - [`docs/starter-prompt.md`](docs/starter-prompt.md) — Copy-paste prompt to start setup
 - [`docs/system-overview.md`](docs/system-overview.md) — Architectural reference: what each file does, how trades flow, how the API works
