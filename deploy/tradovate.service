@@ -1,0 +1,38 @@
+[Unit]
+Description=Tradovate Connector
+Documentation=https://github.com/david-4120/tradovate-connector
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/tradovate
+
+# Run gunicorn with a single worker.
+# Single worker is critical: the fill monitor and coverage watchdog are
+# in-process daemon threads. Multiple workers would create competing threads
+# all polling Tradovate, leading to rate-limit issues and duplicate state.
+ExecStart=/home/ubuntu/tradovate/venv/bin/gunicorn \
+    --workers 1 \
+    --bind 127.0.0.1:5000 \
+    --timeout 30 \
+    --access-logfile /home/ubuntu/tradovate/logs/access.log \
+    --error-logfile /home/ubuntu/tradovate/logs/error.log \
+    app.flask_app:app
+
+# Auto-restart on crash. Wait 10 seconds between attempts so we don't
+# hammer Tradovate's auth endpoint if there's a credential issue.
+Restart=on-failure
+RestartSec=10
+
+# Resource limits — modest for a $5/month Lightsail tier.
+LimitNOFILE=4096
+
+# Log output to journald (visible via journalctl -u tradovate).
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
