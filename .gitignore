@@ -50,3 +50,4 @@ test_*.py
 diagnose_*.py
 probe_*.py
 check_*.py
+.token_cache
